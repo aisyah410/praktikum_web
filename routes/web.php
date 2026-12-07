@@ -18,5 +18,15 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Route yang hanya bisa diakses setelah login
 Route::middleware('auth')->group(function () {
-    Route::resource('buku', BukuController::class)->except('show');
+
+    // Admin dan pembaca bisa melihat daftar buku
+    Route::get('/buku', [BukuController::class, 'index'])
+        ->name('buku.index');
+
+    // Hanya admin yang bisa mengelola buku
+    Route::middleware('can:kelola-buku')->group(function () {
+        Route::resource('buku', BukuController::class)
+            ->except(['index', 'show']);
+    });
+
 });
