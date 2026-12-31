@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Rancangan Wireframe Admin - Daftar Buku</title>
+</head>
+<body>
+
+<h1>Daftar Buku</h1>
+
+<p>Masuk sebagai Mahasiswa Praktikum (admin)</p>
+
+<form method="POST" action="/logout">
+    <button type="submit">Keluar</button>
+</form>
+
+<p>
+    <a href="/buku/create">Tambah Buku</a>
+</p>
+
+<form method="GET" action="/buku">
+    <p>
+        Cari judul
+        <input type="text" name="cari" value="">
+    </p>
+    <p>
+        Kategori
+        <select name="kategori_id">
+            <option value="">Semua kategori</option>
+            <option value="1">Pemrograman</option>
+            <option value="2">Basis Data</option>
+        </select>
+    </p>
+    <p>
+        <button type="submit">Cari</button>
+    </p>
+</form>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Kode</th>
+        <th>Judul</th>
+        <th>Kategori</th>
+        <th>Aksi</th>
+    </tr>
+    <tr>
+        <td>BK001</td>
+        <td>Dasar PHP</td>
+        <td>Pemrograman</td>
+        <td>
+            <a href="/buku/1/edit">Ubah</a>
+            <form method="POST" action="/buku/1">
+                <button type="submit">Hapus</button>
+            </form>
+        </td>
+    </tr>
+    <tr>
+        <td>BK002</td>
+        <td>Belajar Laravel</td>
+        <td>Pemrograman</td>
+        <td>
+            <a href="/buku/2/edit">Ubah</a>
+            <form method="POST" action="/buku/2">
+                <button type="submit">Hapus</button>
+            </form>
+        </td>
+    </tr>
+    <tr>
+        <td>BK003</td>
+        <td>&lt;b&gt;Uji&lt;/b&gt;</td>
+        <td>Basis Data</td>
+        <td>
+            <a href="/buku/6/edit">Ubah</a>
+            <form method="POST" action="/buku/6">
+                <button type="submit">Hapus</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

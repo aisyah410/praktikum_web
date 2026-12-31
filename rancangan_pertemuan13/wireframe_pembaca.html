@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Rancangan Wireframe Pembaca - Daftar Buku</title>
+</head>
+<body>
+
+<h1>Daftar Buku</h1>
+
+<p>Masuk sebagai Pembaca Uji (pembaca)</p>
+
+<form method="POST" action="/logout">
+    <button type="submit">Keluar</button>
+</form>
+
+<form method="GET" action="/buku">
+    <p>
+        Cari judul
+        <input type="text" name="cari" value="Laravel">
+    </p>
+    <p>
+        Kategori
+        <select name="kategori_id">
+            <option value="">Semua kategori</option>
+            <option value="1">Pemrograman</option>
+            <option value="2">Basis Data</option>
+        </select>
+    </p>
+    <p>
+        <button type="submit">Cari</button>
+    </p>
+</form>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Kode</th>
+        <th>Judul</th>
+        <th>Kategori</th>
+    </tr>
+    <tr>
+        <td>BK002</td>
+        <td>Belajar Laravel</td>
+        <td>Pemrograman</td>
+    </tr>
+</table>
+
+</body>
+</html>
