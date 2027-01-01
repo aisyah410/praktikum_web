@@ -28,6 +28,16 @@
     <p>{{ session('status') }}</p>
 @endif
 
+@if ($errors->any())
+    <div>
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <form method="GET" action="{{ route('buku.index') }}">
     <label for="cari">Cari buku:</label>
     <input

@@ -15,7 +15,7 @@ class BukuController extends Controller
     {
         $data = $request->validate([
             'cari' => ['nullable', 'string', 'max:100'],
-            'kategori_id' => ['nullable', 'exists:kategoris,id'],
+            'kategori_id' => ['nullable', 'integer', 'exists:kategoris,id'],
         ]);
 
         $query = Buku::with('kategori')->orderBy('id');
